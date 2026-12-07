@@ -2,126 +2,162 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="theme-color" content="#05070d">
-<meta name="mobile-web-app-capable" content="yes">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>NovaScores · Live scores for the Retroid Pocket Nova</title>
+<title>NovaScores</title>
 <style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
---bg:#05070d;--card:#101626;--card2:#182038;--tx:#eef2ff;--mut:#8b96b8;--acc:#ff7a1a;--live:#ff3b4e;--line:#252e4a}
-@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#eef1f8;--card:#fff;--card2:#e3e8f5;--tx:#10162a;--mut:#5b6685;--line:#ccd3e8}}
-:root[data-theme="dark"]{--bg:#05070d;--card:#101626;--card2:#182038;--tx:#eef2ff;--mut:#8b96b8}
-*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
-html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--tx);font:16px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;overflow:hidden}
-header{display:flex;align-items:center;gap:14px;padding:12px 18px 6px}
-.logo{font-weight:800;font-size:22px;letter-spacing:.5px}.logo b{color:var(--acc)}
-.tabs{display:flex;gap:8px;flex:1;overflow-x:auto}
-.tab{padding:8px 16px;border-radius:999px;background:var(--card);color:var(--mut);font-weight:700;white-space:nowrap;border:2px solid transparent}
+:root{--bg:#05070d;--card:#101626;--card2:#182038;--tx:#eef2ff;--mut:#8b96b8;--acc:#ff7a1a;--live:#ff3b4e;--line:#252e4a}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--tx);font:16px/1.25 system-ui,Roboto,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;align-items:center;gap:10px;padding:10px 16px 4px}
+.lg{font-weight:800;font-size:22px;background:var(--card);padding:7px 16px;border-radius:12px;border:2px solid var(--line);white-space:nowrap}
+.lg b{color:var(--acc)}
+.tabs{display:flex;gap:6px;flex:1}
+.tab{flex:1;text-align:center;padding:9px 4px;border-radius:999px;background:var(--card);color:var(--mut);font-weight:800;font-size:14px}
 .tab.on{background:var(--acc);color:#1a0c00}
-.badge{font-size:12px;color:var(--mut)}
-main{flex:1;overflow-y:auto;padding:10px 18px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.card{background:var(--card);border:3px solid var(--line);border-radius:18px;padding:16px 18px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between}
-.card.f{border-color:var(--acc);background:var(--card2);transform:scale(1.02)}
-.row{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:700}
-.row .n{flex:1;display:flex;align-items:center;gap:10px}.row .s{font-size:30px;font-variant-numeric:tabular-nums}
-.dot{width:14px;height:14px;border-radius:50%;display:inline-block}
-.star{color:var(--acc);font-size:18px}
-.st{font-size:14px;font-weight:700;color:var(--mut);display:flex;justify-content:space-between}
-.st .l{color:var(--live)}
-.empty{color:var(--mut);text-align:center;padding:60px 20px;font-size:20px}
-.det{display:flex;flex-direction:column;gap:18px;align-items:center;padding-top:10px}
-.big{display:flex;gap:30px;align-items:center;font-size:44px;font-weight:800}
-.big small{display:block;font-size:18px;color:var(--mut);font-weight:600;text-align:center}
-.bar{width:80%;height:16px;border-radius:9px;overflow:hidden;display:flex;background:var(--card2)}
-.bar i{display:block;height:100%}
-.ev{width:80%;background:var(--card);border-radius:14px;padding:10px 16px;font-size:17px}
-.ev div{padding:5px 0;border-bottom:1px solid var(--line)}.ev div:last-child{border:0}
-footer{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;padding:8px 14px 10px;color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
-kbd{background:var(--card2);color:var(--tx);border-radius:6px;padding:1px 7px;font:700 12px system-ui;margin-right:4px}
-#goal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;z-index:9;font-weight:900;text-align:center}
-#goal.on{display:flex;animation:p .5s ease-out}
-#goal h1{font-size:120px;margin:0;letter-spacing:6px}#goal p{font-size:34px;margin:6px 0 0;font-weight:700}
-@keyframes p{from{transform:scale(1.3);opacity:0}to{transform:scale(1);opacity:1}}
+.dt{display:flex;align-items:center;gap:6px;font-weight:700;color:var(--mut);white-space:nowrap}
+.dt span{background:var(--card);padding:7px 12px;border-radius:10px}
+main{flex:1;overflow-y:auto;padding:8px 16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:var(--card);border:3px solid var(--line);border-radius:16px;padding:12px 16px;min-height:132px;display:flex;flex-direction:column;justify-content:space-between;gap:6px}
+.card.f{border-color:var(--acc);background:var(--card2)}
+.row{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:700}
+.row img{width:42px;height:42px;object-fit:contain}
+.row .n{flex:1;display:flex;flex-direction:column}.row small{font-size:12px;color:var(--mut);font-weight:600}
+.row .s{font-size:30px;font-variant-numeric:tabular-nums}
+.st{font-size:13px;font-weight:700;color:var(--mut);display:flex;justify-content:space-between}
+.l{color:var(--live)}
+.msg{color:var(--mut);text-align:center;padding:70px 20px;font-size:20px}
+.bd{display:flex;flex-direction:column;align-items:center;gap:12px;padding-top:6px}
+.bt{display:flex;align-items:center;justify-content:center;gap:34px;width:100%}
+.bt .t{text-align:center;font-size:24px;font-weight:800;width:260px}
+.bt .t img{width:150px;height:150px;object-fit:contain;display:block;margin:0 auto 4px}
+.sc{font-size:84px;font-weight:900;font-variant-numeric:tabular-nums;text-align:center}
+.clk{font-size:24px;font-weight:800;text-align:center;color:var(--mut)}
+.inf{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;font-size:16px;color:var(--mut)}
+.inf span{background:var(--card);padding:5px 12px;border-radius:999px}
+.sit{font-size:22px;font-weight:700;color:var(--acc)}
+.pl{width:86%;background:var(--card);border-radius:14px;padding:8px 16px;font-size:16px}
+.pl div{padding:4px 0;border-bottom:1px solid var(--line)}.pl div:last-child{border:0}
+table{width:100%;border-collapse:collapse;font-size:19px}
+th{color:var(--mut);font-size:13px;text-align:right;padding:6px 10px}th:nth-child(2){text-align:left}
+td{padding:6px 10px;text-align:right;font-variant-numeric:tabular-nums;border-top:1px solid var(--line)}
+td:nth-child(2){text-align:left;font-weight:700}td img{width:28px;height:28px;object-fit:contain;vertical-align:middle;margin-right:10px}
+tr.f td{background:var(--card2);color:var(--acc)}
+.gn{font-weight:800;font-size:18px;padding:6px 4px;color:var(--acc)}
+.pk{position:fixed;inset:0;background:rgba(5,7,13,.96);z-index:8;padding:16px 24px;overflow-y:auto}
+.pk h2{margin:0 0 10px}
+.pk .grid div{background:var(--card);border:3px solid var(--line);border-radius:14px;padding:13px 18px;font-weight:800;font-size:20px}
+.pk .grid div.f{border-color:var(--acc);color:var(--acc)}
+footer{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;padding:6px 10px 8px;color:var(--mut);font-size:12px;border-top:1px solid var(--line)}
+kbd{background:var(--card2);color:var(--tx);border-radius:6px;padding:1px 6px;font:700 11px system-ui;margin-right:3px}
+#goal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;z-index:9;font-weight:900;text-align:center;color:#fff}
+#goal.on{display:flex}#goal h1{font-size:120px;margin:0;letter-spacing:6px}#goal p{font-size:34px;margin:6px 0 0}
 </style>
 </head>
 <body>
-<header><div class="logo">Nova<b>Scores</b></div><div class="tabs" id="tabs"></div><div class="badge">SAMPLE DATA</div></header>
+<header><div class="lg" id="lg" data-c="l:0"></div><div class="tabs" id="tabs"></div><div class="dt" id="dt"></div></header>
 <main id="main"></main>
-<footer>
-<span><kbd>D-pad</kbd>Move</span><span><kbd>A</kbd>Open</span><span><kbd>B</kbd>Back</span>
-<span><kbd>X</kbd>Star left</span><span><kbd>Y</kbd>Star right</span><span><kbd>L1/R1</kbd>Switch tab</span>
-</footer>
-<div id="goal"></div>
+<footer><span><kbd>D-pad</kbd>Move</span><span><kbd>A</kbd>Open</span><span><kbd>B</kbd>Back</span><span><kbd>X/Y</kbd>★ Team</span><span><kbd>L1/R1</kbd>Tab</span><span><kbd>L2/R2</kbd>League</span><span><kbd>L3/R3</kbd>Day</span><span><kbd>Select</kbd>Leagues</span><span><kbd>Start</kbd>Refresh</span></footer>
+<div id="goal"></div><div class="pk" id="pk" style="display:none"></div>
 <script>
-const T=(n,a,c)=>({n,a,c});
-const NHL=[T("Montréal","MTL","#c8102e"),T("Toronto","TOR","#3a6bd8"),T("Boston","BOS","#fcb514"),T("Edmonton","EDM","#ff6a13"),T("Dallas","DAL","#00a86b"),T("Seattle","SEA","#68b6c4"),T("Vegas","VGK","#b4975a"),T("Colorado","COL","#8a2a4a")];
-const NBA=[T("Lakers","LAL","#7c3fc4"),T("Celtics","BOS","#1d9b5a"),T("Warriors","GSW","#ffc72c"),T("Knicks","NYK","#f58426"),T("Nuggets","DEN","#4a90d9"),T("Heat","MIA","#d3213a")];
-const NFL=[T("Chiefs","KC","#e31837"),T("Eagles","PHI","#1f9a7a"),T("49ers","SF","#c9a24a"),T("Bills","BUF","#2f6fe0"),T("Ravens","BAL","#7b4fc9"),T("Packers","GB","#2e9b4f"),T("Lions","DET","#4aa8e0"),T("Bengals","CIN","#fb4f14")];
-const SOC=[T("Arsenal","ARS","#ef0107"),T("Liverpool","LIV","#d00027"),T("Man City","MCI","#6cabdd"),T("Barcelona","BAR","#a50044"),T("Real Madrid","RMA","#e8e8e8"),T("Bayern","BAY","#dc052d"),T("América","AME","#ffd100"),T("Chivas","CHI","#e0364a"),T("Cruz Azul","CAZ","#2f6fe0"),T("Tigres","TIG","#f08a00"),T("Monterrey","MTY","#4a78d0"),T("Pumas","PUM","#e0b040")];
-let id=0;
-const G=(lg,h,a,hs,as,st,clock)=>({id:id++,lg,h,a,hs,as,st,clock});
-const games=[
-G("NHL",NHL[0],NHL[1],2,1,"live","2nd · 8:41"),G("NHL",NHL[2],NHL[3],3,3,"live","3rd · 4:12"),
-G("NHL",NHL[4],NHL[5],0,0,"live","1st · 12:30"),G("NHL",NHL[6],NHL[7],4,2,"final","Final"),
-G("NBA",NBA[0],NBA[1],68,71,"live","Q3 · 5:20"),G("NBA",NBA[2],NBA[3],110,104,"final","Final"),
-G("NBA",NBA[4],NBA[5],0,0,"sched","7:30 PM"),
-G("Soccer",SOC[0],SOC[1],1,1,"live","64'"),G("Soccer",SOC[2],SOC[3],2,0,"live","31'"),G("Soccer",SOC[4],SOC[5],0,0,"sched","3:00 PM"),
-G("Soccer",SOC[6],SOC[7],1,2,"live","Liga MX · 52'"),G("Soccer",SOC[8],SOC[9],0,0,"live","Liga MX · 18'"),
-G("Soccer",SOC[10],SOC[11],0,0,"sched","Liga MX · 9:00 PM"),
-G("NFL",NFL[0],NFL[1],17,14,"live","Q3 · 6:15"),G("NFL",NFL[2],NFL[3],10,10,"live","Q2 · 2:48"),
-G("NFL",NFL[4],NFL[5],27,20,"final","Final"),G("NFL",NFL[6],NFL[7],0,0,"sched","Sun 4:25 PM")
-];
-const tabs=["My Teams","NHL","NBA","NFL","Soccer"];
-let tab=0,foc=0,open=null,stars=new Set(["MTL","ARS"]);
-try{const s=JSON.parse(localStorage.getItem("ns-stars"));if(Array.isArray(s))stars=new Set(s)}catch(e){}
-const $=id=>document.getElementById(id);
-const saveStars=()=>{try{localStorage.setItem("ns-stars",JSON.stringify([...stars]))}catch(e){}};
-const mine=g=>stars.has(g.h.a)||stars.has(g.a.a);
-const list=()=>tab==0?games.filter(mine):games.filter(g=>g.lg==tabs[tab]);
-function team(t,s,st){return `<div class="row"><div class="n"><span class="dot" style="background:${t.c}"></span>${t.n}${stars.has(t.a)?' <span class="star">★</span>':''}</div><div class="s">${st=="sched"?"–":s}</div></div>`}
+const API="https://site.api.espn.com/apis/site/v2/sports",SAPI="https://site.api.espn.com/apis/v2/sports";
+const LG=[["NHL","hockey/nhl"],["NBA","basketball/nba"],["NFL","football/nfl"],["MLB","baseball/mlb"],["WNBA","basketball/wnba"],["Premier League","soccer/eng.1"],["MLS","soccer/usa.1"],["Liga MX","soccer/mex.1"],["Champions League","soccer/uefa.champions"],["La Liga","soccer/esp.1"],["Bundesliga","soccer/ger.1"],["Serie A","soccer/ita.1"],["Ligue 1","soccer/fra.1"],["NCAAF","football/college-football"],["NCAAM","basketball/mens-college-basketball"],["NCAAW","basketball/womens-college-basketball"]];
+const TABS=["SCORES","BOARD","STANDINGS","★ MY TEAMS"];
+let li=0,tb=0,off=0,foc=0,list=[],sel=null,stand=[],gi=0,rf=0,pick=false,pi=0,err="",busy=0,stars=new Set(),cache={},last={};
+try{const s=JSON.parse(localStorage.getItem("ns2"));if(Array.isArray(s))stars=new Set(s)}catch(e){}
+const $=i=>document.getElementById(i),sp=i=>LG[i][1].split("/")[0];
+const save=()=>{try{localStorage.setItem("ns2",JSON.stringify([...stars]))}catch(e){}};
+const k=(g,t)=>LG[g.li][0]+"|"+t.a;
+// Data: native bridge (no CORS) inside the APK, plain fetch in a browser
+let rid=0;const pend={};
+window.__r=(i,ok,b)=>{const p=pend[i];delete pend[i];if(!p)return;try{ok?p.res(JSON.parse(b)):p.rej(b)}catch(e){p.rej(e)}};
+const J=u=>window.Android?new Promise((res,rej)=>{const i=++rid;pend[i]={res,rej};window.Android.get(i,u)}):fetch(u).then(r=>r.json());
+const ymd=o=>{const d=new Date();d.setDate(d.getDate()+o);return d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0")};
+function norm(e,i){try{const c=e.competitions[0],t=e.status.type;
+const co=h=>{const x=c.competitors.find(y=>y.homeAway==h),m=x.team;return{id:m.id,a:m.abbreviation||m.shortDisplayName,n:m.shortDisplayName||m.displayName,logo:m.logo||"",s:parseInt(x.score)||0,rec:(x.records&&x.records[0]&&x.records[0].summary)||""}};
+return{id:e.id,li:i,h:co("home"),a:co("away"),state:t.state,detail:t.shortDetail,date:e.date,venue:c.venue&&c.venue.fullName,tv:((c.broadcasts&&c.broadcasts[0]&&c.broadcasts[0].names)||[]).join(", "),odds:c.odds&&c.odds[0]&&c.odds[0].details,sit:c.situation,det:(c.details||[]).filter(d=>d.scoringPlay)}}catch(e){return null}}
+async function data(i,o,f){const kk=i+"|"+ymd(o),c=cache[kk];if(c&&!f&&Date.now()-c.t<20000)return c.g;
+const j=await J(`${API}/${LG[i][1]}/scoreboard?dates=${ymd(o)}`);const g=(j.events||[]).map(e=>norm(e,i)).filter(Boolean);cache[kk]={t:Date.now(),g};return g}
+const starLg=()=>[...new Set([...stars].map(s=>LG.findIndex(l=>l[0]==s.split("|")[0])))].filter(i=>i>=0);
+function parseStand(j){return(j.children||[j]).map(ch=>{const rows=((ch.standings&&ch.standings.entries)||[]).map(e=>{const s=n=>{const x=(e.stats||[]).find(y=>y.name==n);return x?x.displayValue:""},m=e.team;
+const pts=s("points"),pc=s("winPercent");return{a:m.abbreviation,n:m.shortDisplayName||m.displayName,logo:(m.logos&&m.logos[0]&&m.logos[0].href)||"",gp:s("gamesPlayed"),w:s("wins"),l:s("losses"),t:s("ties")||s("otLosses")||s("draws"),p:pts||pc,sv:parseFloat(pts||pc)||0}});
+rows.sort((a,b)=>b.sv-a.sv);return{name:ch.name||"",rows}}).filter(g=>g.rows.length)}
+async function go(q){try{err="";if(!q){busy=1;render()}
+if(tb==2)stand=parseStand(await J(`${SAPI}/${LG[li][1]}/standings`));
+else if(tb==3){const r=await Promise.all(starLg().map(i=>data(i,off).catch(()=>[])));list=r.flat().filter(g=>stars.has(k(g,g.h))||stars.has(k(g,g.a)))}
+else list=await data(li,off);
+if(sel){const n=list.find(g=>g.id==sel.id&&g.li==sel.li);if(n)sel=n}}catch(e){err="No connection"}
+busy=0;foc=Math.min(foc,Math.max(0,list.length-1));gi=Math.min(gi,Math.max(0,stand.length-1));render()}
+// Alerts
+function horn(){try{const c=new (window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.type="sawtooth";o.frequency.value=196;o.connect(g);g.connect(c.destination);g.gain.setValueAtTime(.2,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+1.8);o.start();o.stop(c.currentTime+1.8)}catch(e){}}
+function alertT(g,t){const s=sp(g.li);if(s=="basketball")return;const el=$("goal"),w=s=="football"?"SCORE!":s=="baseball"?"RUN!":"GOAL!";
+el.style.background=t.c||"#c8102e";el.innerHTML=`<h1>${w}</h1><p>${t.n} · ${g.a.a} ${g.a.s} – ${g.h.s} ${g.h.a}</p>`;el.classList.add("on");horn();setTimeout(()=>el.classList.remove("on"),2800)}
+function detect(gs){for(const g of gs){const kk=g.li+"|"+g.id,p=last[kk];last[kk]=[g.h.s,g.a.s];if(!p||g.state!="in")continue;
+[["h",0],["a",1]].forEach(([w,x])=>{if(g[w].s>p[x]){const mine=stars.has(k(g,g[w])),inv=stars.has(k(g,g.h))||stars.has(k(g,g.a));
+if(mine||(!inv&&sel&&sel.id==g.id&&sel.li==g.li))alertT(g,g[w])}})}}
+async function tick(){try{for(const i of new Set([li,...starLg()]))detect(await data(i,0,true))}catch(e){}if(tb!=2&&!pick)go(true)}
+// Rendering
+const stat=g=>g.state=="pre"?new Date(g.date).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}):g.detail||"";
+const tm=(g,t)=>`<div class="row"><img src="${t.logo}" onerror="this.style.visibility='hidden'"><div class="n">${t.n}${stars.has(k(g,t))?" ★":""}<small>${t.rec}</small></div><div class="s">${g.state=="pre"?"":t.s}</div></div>`;
+const card=(g,i)=>`<div class="card ${i==foc?"f":""}" data-c="i:${i}">${tm(g,g.a)}${tm(g,g.h)}<div class="st"><span class="${g.state=="in"?"l":""}">${g.state=="in"?"● ":""}${stat(g)}</span><span>${(tb==3?LG[g.li][0]+" · ":"")+(g.tv||"")}</span></div></div>`;
+const big=(g,t)=>`<div class="t"><img src="${t.logo}" onerror="this.style.visibility='hidden'">${t.n}${stars.has(k(g,t))?" ★":""}</div>`;
+function board(){const g=sel||list[0];if(!g)return'<div class="msg">No game selected.<br>Open one from SCORES with A.</div>';sel=g;const s=g.sit||{};
+const sit=[s.downDistanceText||s.shortDownDistanceText,s.possessionText,s.balls!=null&&g.state=="in"&&sp(g.li)=="baseball"?`B${s.balls}-S${s.strikes} · ${s.outs} out`:""].filter(Boolean).join("  ·  ");
+const pl=g.det.slice(-6).map(d=>`<div>${(d.clock&&d.clock.displayValue)||""} ${(d.type&&d.type.text)||"Score"} — ${(d.athletesInvolved||[]).map(a=>a.displayName||a.shortName).slice(0,2).join(", ")} (${d.team&&d.team.id==g.h.id?g.h.a:g.a.a})</div>`).join("");
+return`<div class="bd"><div class="bt">${big(g,g.a)}<div><div class="sc">${g.state=="pre"?"vs":g.a.s+" – "+g.h.s}</div><div class="clk ${g.state=="in"?"l":""}">${stat(g)}</div></div>${big(g,g.h)}</div>
+${sit?`<div class="sit">${sit}</div>`:""}<div class="inf">${[LG[g.li][0],g.venue,g.tv,g.odds].filter(Boolean).map(x=>`<span>${x}</span>`).join("")}</div>${pl?`<div class="pl">${pl}</div>`:""}</div>`}
+function table(){const g=stand[gi];if(!g)return'<div class="msg">No standings for this league.</div>';
+return`<div class="gn">${g.name}${stand.length>1?`  (${gi+1}/${stand.length}  ◀ ▶)`:""}</div><table><tr><th></th><th>TEAM</th><th>GP</th><th>W</th><th>L</th><th>T/OTL</th><th>PTS/PCT</th></tr>${g.rows.map((r,i)=>`<tr class="${i==rf?"f":""}"><td>${i+1}</td><td><img src="${r.logo}" onerror="this.style.visibility='hidden'">${r.n}${stars.has(LG[li][0]+"|"+r.a)?" ★":""}</td><td>${r.gp}</td><td>${r.w}</td><td>${r.l}</td><td>${r.t}</td><td>${r.p}</td></tr>`).join("")}</table>`}
 function render(){
-$("tabs").innerHTML=tabs.map((t,i)=>`<div class="tab ${i==tab?"on":""}">${t}</div>`).join("");
+$("lg").innerHTML=tb==3?"<b>★</b> ALL LEAGUES":`${LG[li][0]} <b>▾</b>`;
+$("tabs").innerHTML=TABS.map((t,i)=>`<div class="tab ${i==tb?"on":""}" data-c="t:${i}">${t}</div>`).join("");
+const d=new Date();d.setDate(d.getDate()+off);
+$("dt").innerHTML=tb==2?"":`<span data-c="d:-1">‹</span><span data-c="d:0">${off==0?"Today":d.toLocaleDateString([],{month:"short",day:"numeric"})}</span><span data-c="d:1">›</span>`;
 const m=$("main");
-if(open!=null){const g=games.find(x=>x.id==open);const tot=g.hs+g.as||1;const hp=g.st=="sched"?50:Math.round(25+50*(g.hs+.5)/(tot+1));
-m.innerHTML=`<div class="det"><div class="big"><div>${g.h.a}<small>${g.h.n}</small></div><div>${g.st=="sched"?"vs":g.hs+" – "+g.as}<small>${g.clock}</small></div><div>${g.a.a}<small>${g.a.n}</small></div></div>
-<div class="bar"><i style="width:${hp}%;background:${g.h.c}"></i><i style="width:${100-hp}%;background:${g.a.c}"></i></div>
-<div class="badge">Win chance · ${g.h.a} ${hp}% / ${g.a.a} ${100-hp}% (sample)</div>
-<div class="ev"><div>${g.st=="sched"?"Game hasn't started yet":"Latest: "+(g.hs>=g.as?g.h.n:g.a.n)+" lead · "+g.clock}</div><div>Starred: ${[g.h,g.a].filter(t=>stars.has(t.a)).map(t=>t.n).join(", ")||"none"}</div></div></div>`;return}
-const L=list();foc=Math.min(foc,Math.max(0,L.length-1));
-if(!L.length){m.innerHTML='<div class="empty">No games for your teams.<br>Open another tab, then press X or Y on a card to star a team.</div>';return}
-m.innerHTML='<div class="grid">'+L.map((g,i)=>`<div class="card ${i==foc?"f":""}">${team(g.h,g.hs,g.st)}${team(g.a,g.as,g.st)}<div class="st"><span class="${g.st=="live"?"l":""}">${g.st=="live"?"● LIVE":g.st=="final"?"FINAL":"UPCOMING"}</span><span>${g.clock}${g.lg!=tabs[tab]?" · "+g.lg:""}</span></div></div>`).join("")+"</div>";
+if(busy)m.innerHTML='<div class="msg">Loading…</div>';
+else if(err&&!list.length&&!stand.length)m.innerHTML=`<div class="msg">${err}<br>Press Start to try again.</div>`;
+else if(tb==2)m.innerHTML=table();
+else if(tb==1)m.innerHTML=board();
+else if(!list.length)m.innerHTML=`<div class="msg">${tb==3?"No games for your teams on this day.<br>Open a league and press X or Y on a card to star a team.":"No games on this day."}</div>`;
+else m.innerHTML='<div class="grid">'+list.map(card).join("")+"</div>";
 const f=m.querySelector(".f");if(f)f.scrollIntoView({block:"nearest"});
+const p=$("pk");p.style.display=pick?"block":"none";
+if(pick){p.innerHTML='<h2>Leagues</h2><div class="grid">'+LG.map((l,i)=>`<div class="${i==pi?"f":""}" data-c="p:${i}">${l[0]}</div>`).join("")+"</div>";const q=p.querySelector(".f");if(q)q.scrollIntoView({block:"nearest"})}
 }
+function setLi(n){li=(n+LG.length)%LG.length;foc=0;gi=0;rf=0;sel=null;stand=[];list=[];go()}
+function setTb(n){tb=(n+4)%4;foc=0;if(tb==1&&!sel&&list.length)sel=list[0];go()}
+function day(n){off=n==0?0:off+n;foc=0;go()}
 function act(a){
-const L=list();
-if(open!=null){if(a=="B")open=null;render();return}
-if(a=="L1")tab=(tab+tabs.length-1)%tabs.length,foc=0;
-else if(a=="R1")tab=(tab+1)%tabs.length,foc=0;
-else if(a=="R")foc=Math.min(L.length-1,foc+1);
-else if(a=="Lf")foc=Math.max(0,foc-1);
-else if(a=="D")foc=Math.min(L.length-1,foc+2);
-else if(a=="U")foc=Math.max(0,foc-2);
-else if(a=="A"&&L[foc])open=L[foc].id;
-else if((a=="X"||a=="Y")&&L[foc]){const t=a=="X"?L[foc].h:L[foc].a;stars.has(t.a)?stars.delete(t.a):stars.add(t.a);saveStars()}
-render();
-}
-const keys={ArrowRight:"R",ArrowLeft:"Lf",ArrowDown:"D",ArrowUp:"U",Enter:"A",a:"A",Escape:"B",Backspace:"B",b:"B",x:"X",y:"Y",q:"L1",e:"R1"};
-addEventListener("keydown",e=>{const a=keys[e.key];if(a){e.preventDefault();act(a)}});
-// Gamepad: standard mapping (A=0,B=1,X=2,Y=3,L1=4,R1=5,dpad=12-15)
-const map={0:"A",1:"B",2:"X",3:"Y",4:"L1",5:"R1",12:"U",13:"D",14:"Lf",15:"R"};let prev={};
-function poll(){try{for(const p of navigator.getGamepads()||[]){if(!p)continue;for(const b in map){const d=p.buttons[b]&&p.buttons[b].pressed;if(d&&!prev[b])act(map[b]);prev[b]=d}}}catch(e){}requestAnimationFrame(poll)}
-requestAnimationFrame(poll);
-// Goal horn + overlay
-function horn(){try{const c=new (window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.type="sawtooth";o.frequency.value=196;o.connect(g);g.connect(c.destination);g.gain.setValueAtTime(.18,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+1.6);o.start();o.stop(c.currentTime+1.6)}catch(e){}}
-function goal(t,g){const el=$("goal");el.style.background=t.c;el.style.color="#fff";el.innerHTML=`<h1>${g.lg=="NFL"?"SCORE!":"GOAL!"}</h1><p>${t.n} · ${g.h.a} ${g.hs} – ${g.as} ${g.a.a}</p>`;el.classList.add("on");horn();setTimeout(()=>el.classList.remove("on"),2600)}
-// Simulated live feed
-setInterval(()=>{const live=games.filter(g=>g.st=="live");if(!live.length)return;
-const g=live[Math.floor(Math.random()*live.length)];if(Math.random()<.6)return;
-const home=Math.random()<.5,pts=g.lg=="NBA"?2:g.lg=="NFL"?(Math.random()<.7?7:3):1;home?g.hs+=pts:g.as+=pts;
-const t=home?g.h:g.a;if(g.lg!="NBA"&&stars.has(t.a))goal(t,g);render()},4000);
-render();
+if(pick){const n=LG.length;if(a=="B"||a=="SEL")pick=false;else if(a=="U")pi=Math.max(0,pi-2);else if(a=="D")pi=Math.min(n-1,pi+2);else if(a=="Lf")pi=Math.max(0,pi-1);else if(a=="R")pi=Math.min(n-1,pi+1);else if(a=="A"){pick=false;if(tb==3)tb=0;setLi(pi);return}render();return}
+if(a=="L1")return setTb(tb-1);if(a=="R1")return setTb(tb+1);
+if(a=="L2")return setLi(li-1);if(a=="R2")return setLi(li+1);
+if(a=="L3"&&tb!=2)return day(-1);if(a=="R3"&&tb!=2)return day(1);
+if(a=="ST")return go();
+if(a=="SEL"){pick=true;pi=li;return render()}
+if(tb==2){const g=stand[gi];if(!g)return;
+if(a=="U")rf=Math.max(0,rf-1);else if(a=="D")rf=Math.min(g.rows.length-1,rf+1);
+else if(a=="Lf"&&gi>0){gi--;rf=0}else if(a=="R"&&gi<stand.length-1){gi++;rf=0}
+else if(a=="B")tb=0;
+else if(a=="X"||a=="Y"||a=="A"){const kk=LG[li][0]+"|"+g.rows[rf].a;stars.has(kk)?stars.delete(kk):stars.add(kk);save()}
+return render()}
+if(tb==1){const i=list.findIndex(g=>sel&&g.id==sel.id&&g.li==sel.li);
+if(a=="Lf"&&i>0)sel=list[i-1];else if(a=="R"&&i<list.length-1)sel=list[i+1];
+else if(a=="B")tb=0;
+else if((a=="X"||a=="Y")&&sel){const t=a=="X"?sel.a:sel.h;stars.has(k(sel,t))?stars.delete(k(sel,t)):stars.add(k(sel,t));save()}
+return render()}
+const n=list.length;
+if(a=="R")foc=Math.min(n-1,foc+1);else if(a=="Lf")foc=Math.max(0,foc-1);
+else if(a=="D")foc=Math.min(n-1,foc+2);else if(a=="U")foc=Math.max(0,foc-2);
+else if(a=="A"&&list[foc]){sel=list[foc];tb=1}
+else if((a=="X"||a=="Y")&&list[foc]){const g=list[foc],t=a=="X"?g.a:g.h;stars.has(k(g,t))?stars.delete(k(g,t)):stars.add(k(g,t));save()}
+render()}
+document.addEventListener("click",e=>{const x=e.target.closest("[data-c]");if(!x)return;const[c,v]=x.dataset.c.split(":"),n=+v;
+if(c=="t")setTb(n);else if(c=="i"){foc=n;act("A")}else if(c=="d")day(n);else if(c=="l"){if(tb==3)tb=0;pick=true;pi=li;render()}else if(c=="p"){pick=false;if(tb==3)tb=0;setLi(n)}});
+const KM={ArrowRight:"R",ArrowLeft:"Lf",ArrowDown:"D",ArrowUp:"U",Enter:"A",a:"A",Escape:"B",Backspace:"B",b:"B",x:"X",y:"Y",q:"L1",e:"R1",z:"L2",c:"R2",r:"ST",s:"SEL",",":"L3",".":"R3"};
+addEventListener("keydown",e=>{const a=KM[e.key];if(a){e.preventDefault();act(a)}});
+if(!window.Android){const GM={0:"A",1:"B",2:"X",3:"Y",4:"L1",5:"R1",6:"L2",7:"R2",8:"SEL",9:"ST",10:"L3",11:"R3",12:"U",13:"D",14:"Lf",15:"R"};let pv={};
+(function poll(){try{for(const p of navigator.getGamepads()||[]){if(!p)continue;for(const b in GM){const d=p.buttons[b]&&p.buttons[b].pressed;if(d&&!pv[b])act(GM[b]);pv[b]=d}}}catch(e){}requestAnimationFrame(poll)})()}
+go();setInterval(tick,30000);
 </script>
 </body>
 </html>
